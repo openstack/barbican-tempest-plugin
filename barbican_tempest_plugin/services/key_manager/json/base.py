@@ -16,6 +16,7 @@ CONF = config.CONF
 
 _DEFAULT_SERVICE_TYPE = 'key-manager'
 _DEFAULT_REGION = CONF.key_manager.region
+_DEFAULT_ENDPOINT_TYPE = CONF.key_manager.endpoint_type
 _MICROVERSION_HEADER = 'OpenStack-API-Version'
 
 
@@ -26,6 +27,7 @@ class BarbicanTempestClient(rest_client.RestClient):
     def __init__(self, *args, **kwargs):
         kwargs['service'] = _DEFAULT_SERVICE_TYPE
         kwargs['region'] = _DEFAULT_REGION
+        kwargs['endpoint_type'] = _DEFAULT_ENDPOINT_TYPE
         super().__init__(*args, **kwargs)
 
     def get_headers(self, accept_type=None, send_type=None):
