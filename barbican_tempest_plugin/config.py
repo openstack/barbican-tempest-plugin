@@ -51,7 +51,12 @@ KeyManagerOpts = [
                default='regionOne',
                help="The barbican region name to use. If no such region is"
                     "found in the service catalog, the first found one is "
-                    "used.")
+                    "used."),
+    cfg.StrOpt('endpoint_type',
+               default='publicURL',
+               choices=['public', 'admin', 'internal',
+                        'publicURL', 'adminURL', 'internalURL'],
+               help="The endpoint type to use for the Key Manager service.")
 ]
 
 barbican_tempest_group = cfg.OptGroup(
