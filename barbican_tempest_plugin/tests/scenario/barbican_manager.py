@@ -56,13 +56,9 @@ class BarbicanScenarioTest(mgr.ScenarioTest):
             self.request_microversion))
         self.img_file = CONF.scenario.img_file
         if not os.path.exists(self.img_file):
-            lib_exc.InvalidConfiguration(
-                'Starting Tempest 25.0.0 release, CONF.scenario.img_file need '
-                'a full path for the image. CONF.scenario.img_dir was '
-                'deprecated and will be removed in the next release. Till '
-                'Tempest 25.0.0, old behavior was maintained and kept working '
-                'but starting Tempest 26.0.0, you need to specify the full '
-                'path in CONF.scenario.img_file config option.')
+            raise lib_exc.InvalidConfiguration(
+                'CONF.scenario.img_file must be the full path of an image '
+                'file, but %s does not exist.' % self.img_file)
 
         self.private_key = rsa.generate_private_key(public_exponent=65537,
                                                     key_size=3072,
