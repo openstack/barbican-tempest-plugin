@@ -51,9 +51,6 @@
           $TEMPEST_CONFIG:
             auth:
               create_isolated_networks: False
-            image-feature-enabled:
-              # this may be removed soon, as api_v1 is false since tempest>=20
-              api_v1: False
             ephemeral_storage_encryption:
               enabled: True
             key_manager:
